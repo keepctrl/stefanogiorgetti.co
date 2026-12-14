@@ -525,13 +525,14 @@
   });
 
   /* ---------- COMMERCIALS ----------
-     `still` is a frame grab in /commercials; `slug`.mp4 is the web encode in the Bunny `commercials` folder (Exports/web_commercials locally).
+     The still is /commercials/`slug`.jpg, or /commercials/`still`.jpg when the image name differs from the video's; `slug`.mp4 is the web encode in the Bunny `commercials` folder (Exports/web_commercials locally).
      `role` is what I did on the spot; `hidden:true` keeps a spot off the grid. */
   const CDN = 'https://keepctrl.b-cdn.net/commercials/';
   const SUP = "VFX On-Set Supervision", CG = "CG Generalist", FX = "FX Artist";
   const commercials = [
     { brand:"Google Pixel",       title:"“Window”",               studio:"Shepherd",               role:SUP, slug:"google-gumdrop" },
     { brand:"Google Pixel",       title:"“Celebrity Crush”",      studio:"Shepherd",               role:SUP, slug:"google-celebrity-crush" },
+    { brand:"Google Pixel",       title:"“Unwell”",               studio:"Shepherd",               role:SUP, slug:"Google%20Pixel%2011%20Pro%20Treats%20Phone%20Addiction%20with%20Magic%20Capture", still:"google-pixel-unwell" },
     { brand:"Ford",               title:"“Human Engineer”",       studio:"Shepherd",               role:CG,  slug:"ford-human-engineer" },
     { brand:"Dr Pepper",          title:"“Fandom Never Sleeps”",  studio:"Shepherd",               role:CG,  slug:"dr-pepper-fandom-never-sleeps" },
     { brand:"Instacart",          title:"“We’re Here”",           studio:"JAMM",                   role:CG,  slug:"instacart-were-here" },
@@ -551,7 +552,7 @@
     const frame = document.createElement('div');
     frame.className = 'frame';
     frame.innerHTML = `
-      <div class="still" style="background-image:url('commercials/${p.slug}.jpg');"></div>
+      <div class="still" style="background-image:url('commercials/${p.still || p.slug}.jpg');"></div>
       <div class="meta">
         <div>
           <div class="num mono">${p.brand.toUpperCase()}</div>
